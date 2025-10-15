@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 1;
+      transition: opacity 1.5s ease;
+    }
+
+    .fade-out {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <img src="240859540_4696661937030851_1642885052495713944_n.png" alt="Presentación" class="background" id="background">
+  </div>
+
+  <script>
+    const DESTINO = "";
+    const TIEMPO_ESPERA = 10000; // 10 segundos
+
+    const fondo = document.getElementById("background");
+
+    setTimeout(() => {
+      fondo.classList.add("fade-out");
+      setTimeout(() => {
+        if (DESTINO && DESTINO.trim() !== "") {
+          window.location.href = DESTINO;
+        } else {
+          console.warn("⚠️ No se ha configurado la URL de destino (const DESTINO).");
+        }
+      }, 1500);
+    }, TIEMPO_ESPERA);
+  </script>
+</body>
+</html>
